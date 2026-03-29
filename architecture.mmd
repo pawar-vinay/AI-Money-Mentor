@@ -1,0 +1,58 @@
+%% Phase 2: AI Money Mentor — Agentic Architecture
+graph TD
+    classDef user fill:#1e1e2f,stroke:#00f0ff,color:#fff;
+    classDef ui fill:#1e1e2f,stroke:#7000ff,color:#fff;
+    classDef api fill:#1e1e2f,stroke:#4a4a6a,color:#fff;
+    classDef agent fill:#0f172a,stroke:#10b981,color:#fff;
+    classDef tool fill:#0a0a1a,stroke:#10b981,color:#aaffcc;
+    classDef llm fill:#1e0030,stroke:#7000ff,color:#dda0ff;
+    classDef compliance fill:#200010,stroke:#ef4444,color:#fca5a5;
+
+    User([👤 User]) -->|Natural Language Input| ChatUI
+
+    subgraph "Frontend — Next.js 16 App Router"
+        ChatUI["💬 ChatInterface.tsx\n useChat Hook\n @ai-sdk/react"]
+    end
+
+    ChatUI -->|POST /api/chat| APIRoute
+
+    subgraph "Backend — API Layer"
+        APIRoute["⚡ /api/chat/route.ts\n Next.js Edge Handler"]
+    end
+
+    APIRoute -->|Streams via AI SDK| Agent
+
+    subgraph "Track9_AI_Money_Mentor — Agent Orchestrator"
+        Agent["🧠 agent.ts\n Supervisor Agent\n streamText + convertToModelMessages"]
+        Agent -->|Intent: FIRE / Retirement| FireTool
+        Agent -->|Intent: Tax / Regime| TaxTool
+        Agent -->|Intent: Health Score| HealthTool
+    end
+
+    subgraph "Specialized Tool Layer — Mathematical Engines"
+        FireTool["🔥 fire_planner.ts\n Compound Interest\n SIP + FIRE Corpus\n Insurance Gap\n Asset Allocation"]
+        TaxTool["🧾 tax_wizard.ts\n Old vs New Regime\n 80C / 80D / 24B\n 87A Rebate\n Mathematical Winner"]
+        HealthTool["💯 health_score.ts\n 6-Dimension Evaluator\n Emergency / Insurance\n Debt / Savings / Tax\n Retirement Score"]
+    end
+
+    FireTool & TaxTool & HealthTool -->|Structured JSON Output| LLM
+
+    subgraph "Google AI — Generative Engine"
+        LLM{{"☁️ Gemini Flash\n @ai-sdk/google\n Tool Calling + Streaming"}}
+    end
+
+    LLM -->|Streamed Response + Tool Results| ChatUI
+
+    subgraph "Compliance Layer"
+        Disclaimer["⚖️ SEBI Disclaimer\n AI guidance ≠ Licensed advisory\n Hardcoded in UI Footer"]
+    end
+
+    ChatUI --- Disclaimer
+
+    class User user;
+    class ChatUI ui;
+    class APIRoute api;
+    class Agent agent;
+    class FireTool,TaxTool,HealthTool tool;
+    class LLM llm;
+    class Disclaimer compliance;

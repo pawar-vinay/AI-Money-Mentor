@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+*.md
+tests
+.env*
+.gitignore
+system_architecture.pdf
+system_architecture.png
+architecture.mmd
+demo_speak.md
+deployment_steps.md
+/tmp
